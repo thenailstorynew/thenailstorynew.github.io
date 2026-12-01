@@ -299,7 +299,6 @@ footer{background:var(--ink);color:#cfc5b6;padding:56px 0 26px}
   .brand span{display:none}
   .cards{grid-template-columns:repeat(2,1fr)}
   .gal{grid-template-columns:repeat(3,1fr)}
-  .gal figure:nth-child(n+7){display:none}
   .fgrid{grid-template-columns:repeat(3,1fr)}
   .fbrand{grid-column:1/-1}
 }
@@ -348,7 +347,6 @@ footer{background:var(--ink);color:#cfc5b6;padding:56px 0 26px}
   .about-img .jasmine{width:100px;right:-6px}
   .why{grid-template-columns:1fr}
   .gal{grid-template-columns:1fr 1fr;gap:8px}
-  .gal figure:nth-child(n+7){display:block}
   .vids{grid-template-columns:1fr 1fr;gap:8px}
   .vids .ig-tile{grid-column:1/-1;aspect-ratio:auto;padding:22px}
   .fgrid{grid-template-columns:1fr 1fr}
