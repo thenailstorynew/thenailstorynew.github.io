@@ -40,8 +40,7 @@ const SERVICES = [
     {name:{de:'Meersalz-Fußbad',en:'Sea salt foot bath'}, price:30},
     {name:{de:'Pediküre mit normalem Nagellack',en:'Pedicure with regular nail polish'}, price:35},
     {name:{de:'Acryl Zehen ohne Pediküre',en:'Toe acrylic without pedicure'}, price:40},
-    {name:{de:'Acryl Zehen mit Pediküre (Farbe)',en:'Toe acrylic with pedicure (colour)'}, price:60},
-    {name:{de:'Acryl Zehen mit Pediküre (French)',en:'Toe acrylic with pedicure (French)'}, price:65}]},
+    {name:{de:'Acryl Zehen mit Pediküre',en:'Toe acrylic with pedicure'}, price:65}]},
   {cat:{de:'Extras',en:'Extras'}, color:'#9a9184', items:[
     {name:{de:'Extra lange Nägel',en:'Extra long nails'}, price:3, from:true},
     {name:{de:'Zusätzliche Farbe',en:'Additional colour'}, price:3, from:true},
