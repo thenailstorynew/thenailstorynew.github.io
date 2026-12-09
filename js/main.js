@@ -14,12 +14,7 @@ const descLine = d => d.split('\n').map(x=>x.replace(/^\s*•\s*/,'').trim()).fi
 const AV_COLORS = ['#c8a04a','#2a2724','#b9707f','#6e9a8a','#8a7aa8','#b07a5a'];
 
 /* ---------- bảng giá ---------- */
-function renderPrices(){
-  $('#chips').innerHTML = SERVICES.map((c,ci)=>`<a href="#cat-${ci}" style="--c:${c.color}">${c.cat[lang]}</a>`).join('');
-  $('#cats').innerHTML = SERVICES.map((c,ci)=>`
-    <div class="mcat" id="cat-${ci}" style="--c:${c.color}">
-      <div class="mcat-h"><h3>${c.cat[lang]}</h3><span>${c.items.length} ${T[lang].avail}</span></div>
-      ${c.items.map(s=>`
+const priceRow = s => `
         <div class="svc-item">
           <div class="l">
             <p class="nm">${esc(s.name[lang])}</p>
@@ -27,8 +22,30 @@ function renderPrices(){
             ${s.min?`<span class="du"><svg><use href="#clock"/></svg>${s.min} ${T[lang].min}</span>`:''}
           </div>
           <span class="dots"></span>
-          <span class="pr">${s.from?`<small>${T[lang].from}</small> `:''}${eur(s.price)}</span>
-        </div>`).join('')}
+          <span class="pr">${s.from?`<small>${T[lang].from}</small> `:''}${s.plus?'+ ':''}${eur(s.price)}</span>
+        </div>`;
+const pkgCard = p => `
+        <div class="pkg">
+          <h4>${esc(p.name[lang])}</h4>
+          <p class="pkg-pr">${eur(p.price)}</p>
+          ${p.sub?`<p class="pkg-sub">${esc(p.sub[lang])}</p>`:''}
+          <ul class="pkg-steps">${p.steps.map(x=>`<li>${esc(x[lang])}</li>`).join('')}</ul>
+          <div class="pkg-incl">
+            <p class="pkg-incl-h">${esc(p.name[lang])} ${T[lang].incl}</p>
+            ${p.incl.map(priceRow).join('')}
+          </div>
+        </div>`;
+function renderPrices(){
+  $('#chips').innerHTML = SERVICES.map((c,ci)=>`<a href="#cat-${ci}" style="--c:${c.color}">${c.cat[lang]}</a>`).join('');
+  $('#cats').innerHTML = SERVICES.map((c,ci)=> c.packages ? `
+    <div class="mcat mcat-wide" id="cat-${ci}" style="--c:${c.color}">
+      <div class="mcat-h"><h3>${c.cat[lang]}</h3><span>${c.packages.length} ${T[lang].pkgs}</span></div>
+      <div class="pkgs">${c.packages.map(pkgCard).join('')}</div>
+      ${c.items.length?`<p class="pkg-extra-h">${T[lang].extras}</p><div class="pkg-extras">${c.items.map(priceRow).join('')}</div>`:''}
+    </div>` : `
+    <div class="mcat" id="cat-${ci}" style="--c:${c.color}">
+      <div class="mcat-h"><h3>${c.cat[lang]}</h3><span>${c.items.length} ${T[lang].avail}</span></div>
+      ${c.items.map(priceRow).join('')}
     </div>`).join('');
 }
 
