@@ -35,18 +35,27 @@ const pkgCard = p => `
             ${p.incl.map(priceRow).join('')}
           </div>
         </div>`;
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
+const openCats = {0:true};            // mục đang mở (mặc định mở mục đầu)
 function renderPrices(){
   $('#chips').innerHTML = SERVICES.map((c,ci)=>`<a href="#cat-${ci}" style="--c:${c.color}">${c.cat[lang]}</a>`).join('');
-  $('#cats').innerHTML = SERVICES.map((c,ci)=> c.packages ? `
-    <div class="mcat mcat-wide" id="cat-${ci}" style="--c:${c.color}">
-      <div class="mcat-h"><h3>${c.cat[lang]}</h3><span>${c.packages.length} ${T[lang].pkgs}</span></div>
+  $('#cats').innerHTML = SERVICES.map((c,ci)=>{
+    const n = c.packages ? `${c.packages.length} ${T[lang].pkgs}` : `${c.items.length} ${T[lang].avail}`;
+    const body = c.packages ? `
       <div class="pkgs">${c.packages.map(pkgCard).join('')}</div>
-      ${c.items.length?`<p class="pkg-extra-h">${T[lang].extras}</p><div class="pkg-extras">${c.items.map(priceRow).join('')}</div>`:''}
-    </div>` : `
-    <div class="mcat" id="cat-${ci}" style="--c:${c.color}">
-      <div class="mcat-h"><h3>${c.cat[lang]}</h3><span>${c.items.length} ${T[lang].avail}</span></div>
-      ${c.items.map(priceRow).join('')}
-    </div>`).join('');
+      ${c.items.length?`<p class="pkg-extra-h">${T[lang].extras}</p><div class="pkg-extras">${c.items.map(priceRow).join('')}</div>`:''}`
+      : c.items.map(priceRow).join('');
+    return `
+    <details class="mcat${c.packages?' mcat-wide':''}" id="cat-${ci}" style="--c:${c.color}"${openCats[ci]?' open':''}>
+      <summary class="mcat-h">${CHEV}<span class="t"><h3>${c.cat[lang]}</h3><span>${n}</span></span></summary>
+      <div class="mcat-b">${body}</div>
+    </details>`;}).join('');
+  $$('#cats details').forEach((d,ci)=>d.addEventListener('toggle',()=>{ openCats[ci]=d.open; }));
+}
+/* mở mục rồi cuộn tới (dùng cho chips & thẻ dịch vụ) */
+function openCat(id){
+  const t=document.getElementById(id); if(!t) return;
+  t.open=true; t.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 /* ---------- giờ mở cửa ---------- */
@@ -137,9 +146,13 @@ tip.querySelector('button').onclick = hideTip;
 
 /* thẻ dịch vụ: cuộn thẳng tới danh mục tương ứng */
 $$('.scard[data-cat]').forEach(c=>c.addEventListener('click',e=>{
-  const t=document.getElementById('cat-'+c.dataset.cat); if(!t) return;
-  e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'});
+  if(!document.getElementById('cat-'+c.dataset.cat)) return;
+  e.preventDefault(); openCat('cat-'+c.dataset.cat);
 }));
+$('#chips').addEventListener('click',e=>{
+  const a=e.target.closest('a'); if(!a) return;
+  e.preventDefault(); openCat(a.getAttribute('href').slice(1));
+});
 
 /* ---------- video ---------- */
 $$('.vid video').forEach(vid=>vid.parentElement.addEventListener('click',()=>{

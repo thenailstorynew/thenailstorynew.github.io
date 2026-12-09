@@ -399,3 +399,18 @@ footer{background:var(--ink);color:#cfc5b6;padding:56px 0 26px}
 .pkg-extras{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px;padding:4px 22px 12px}
 .pkg-extras .svc-item{padding:10px 0;border-top:0}
 @media (max-width:900px){.pkgs,.pkg-extras{grid-template-columns:1fr}.pkg-extras .svc-item + .svc-item{border-top:1px dashed #efe6d8}}
+
+/* ===== Bảng giá dạng xổ xuống (accordion) ===== */
+.menu-grid{columns:auto;max-width:900px;margin:0 auto}
+.mcat{margin-bottom:12px;border-left:4px solid var(--c)}
+.mcat-h{cursor:pointer;list-style:none;align-items:center;justify-content:flex-start;gap:14px;border-bottom:0;background:color-mix(in srgb,var(--c) 10%,#fff);transition:background .2s;-webkit-user-select:none;user-select:none}
+.mcat-h::-webkit-details-marker{display:none}
+.mcat-h::before{display:none}
+.mcat-h:hover{background:color-mix(in srgb,var(--c) 16%,#fff)}
+.mcat-h .t{display:flex;flex-direction:column}
+.mcat-h .t span{margin-top:2px}
+.mcat-h .chev{flex:none;width:20px;height:20px;color:var(--muted);transform:rotate(-90deg);transition:transform .25s}
+.mcat[open] .mcat-h{border-bottom:1px solid var(--line)}
+.mcat[open] .mcat-h .chev{transform:none}
+.mcat[open] .mcat-b{animation:accIn .3s ease}
+@keyframes accIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
