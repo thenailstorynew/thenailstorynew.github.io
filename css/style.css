@@ -414,3 +414,8 @@ footer{background:var(--ink);color:#cfc5b6;padding:56px 0 26px}
 .mcat[open] .mcat-h .chev{transform:none}
 .mcat[open] .mcat-b{animation:accIn .3s ease}
 @keyframes accIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* Gallery: không còn video – ô Instagram thành băng ngang */
+.vids{grid-template-columns:1fr}
+.vids .ig-tile{aspect-ratio:auto;max-height:none;padding:26px}
+@media (min-width:561px){.vids .ig-tile{flex-direction:row;gap:16px}}
